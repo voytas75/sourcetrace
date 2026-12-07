@@ -69,4 +69,5 @@ def test_env_backed_live_litellm_with_searxng_runtime_can_drive_run(monkeypatch,
     assert calls[0]["api_key"] == "secret"
     assert calls[0]["base_url"] == "https://example.test/openai"
     assert calls[0]["api_version"] == "2024-10-21"
-    assert any(call["model"] == "azure/gpt-5.4-mini" and call["temperature"] == 1.0 for call in calls)
+    assert all(call["temperature"] == 1.0 for call in calls)
+    assert any(call["model"] == "azure/gpt-6.2-sol" and call["temperature"] == 1.0 for call in calls)
